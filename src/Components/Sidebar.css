@@ -1,15 +1,92 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.Sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #1e1e1e;
+  color: #ececec;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  flex-shrink: 0;
 }
 
-h1{
-   margin-bottom: 2rem; 
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid #3a3a3a;
+  color: #ececec;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  margin-bottom: 12px;
 }
 
-.Nav{
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 10rem;
+.new-chat-btn:hover {
+  background-color: #2a2a2a;
+}
+
+.plus-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-item {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #c9c9c9;
+  transition: background-color 0.15s ease;
+}
+
+.history-item:hover {
+  background-color: #2a2a2a;
+}
+
+.history-item.active {
+  background-color: #343434;
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #2e2e2e;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #5a5a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
 }

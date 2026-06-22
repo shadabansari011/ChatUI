@@ -1,0 +1,63 @@
+.ChatWindow {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ececec;
+}
+
+.empty-state h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #d8d8d8;
+}
+
+.message-list {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.message-row {
+  display: flex;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.bot {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.message-row.user .message-bubble {
+  background-color: #2f2f2f;
+  color: #ececec;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.message-row.bot .message-bubble {
+  background-color: transparent;
+  color: #ececec;
+  padding-left: 0;
+}

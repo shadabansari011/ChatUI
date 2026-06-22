@@ -1,45 +1,34 @@
-import Message from "./Message"
-import { useState } from "react"
+import React, { useEffect, useRef } from "react";
+import "./ChatWindow.css";
 
+function ChatWindow({ messages }) {
+  const bottomRef = useRef(null);
 
-function ChatWindow(){
-    const [input, setInput] = useState("");
-    const [messages, setMessages] = useState([
-        {
-        text:input,
-        sender:"user"
-    }
-    ]);
-    const sendMessage = ()=>{
-        if(input.trim() === ""){
-            return
-        }
-        setMessages([...messages,
-            {
-                text:"Input",
-                sender:"user"
-        }])
-    }
-    return(
-        <div>
-            <div>
-                {
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
-                    messages.map((msg, index) => {
-                        <Message 
-                        key={index} 
-                        text = {msg.text} 
-                        sender = {msg.sender}/>
-                    })
-                    
-                }
-            </div>
-            <div className="button-input">
-                <input type="text" placeholder="Type a Message" value={input} onChange={(e)=> setInput(e.target.value)} />
-                <button onClick={sendMessage} >Send</button>
-            </div>
+  return (
+    <div className="ChatWindow">
+      {messages.length === 0 ? (
+        <div className="empty-state">
+          <h1>What can I help with?</h1>
         </div>
-    )
+      ) : (
+        <div className="message-list">
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={"message-row " + msg.role}
+            >
+              <div className="message-bubble">{msg.text}</div>
+            </div>
+          ))}
+          <div ref={bottomRef} />
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default ChatWindow
+export default ChatWindow;

@@ -1,20 +1,35 @@
 import React from "react";
-import "./Sidebar.css"
+import "./Sidebar.css";
 
-function Sidebar (){
-    return(
-        
-        <div className="Sidebar">
-            <h1>My Chat</h1>
-            <div className="Nav">
-            <div className="list">Home</div>
-            <div className="list">Project</div>
-            <div className="list">Analytics</div>
-            <div className="list">Dashboard</div>
-            </div>
+function Sidebar({ chats, activeChatId, onSelectChat, onNewChat }) {
+  return (
+    <aside className="Sidebar">
+      <button className="new-chat-btn" onClick={onNewChat}>
+        <span className="plus-icon">+</span> New chat
+      </button>
+
+      <div className="history-list">
+        {chats.map((chat) => (
+          <div
+            key={chat.id}
+            className={
+              "history-item" + (chat.id === activeChatId ? " active" : "")
+            }
+            onClick={() => onSelectChat(chat.id)}
+          >
+            {chat.title}
+          </div>
+        ))}
+      </div>
+
+      <div className="sidebar-footer">
+        <div className="user-chip">
+          <div className="avatar">S</div>
+          <span>Shadab</span>
         </div>
-    )
+      </div>
+    </aside>
+  );
 }
 
-
-export default Sidebar
+export default Sidebar;
